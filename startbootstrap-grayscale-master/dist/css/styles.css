@@ -11213,3 +11213,9 @@ body {
 #contact {
     scroll-margin-top: 4rem;
 }
+#about,
+#cv,
+#projects,
+#contact {
+    scroll-margin-top: 4rem;
+}

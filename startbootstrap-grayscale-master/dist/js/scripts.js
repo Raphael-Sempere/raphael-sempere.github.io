@@ -30,13 +30,18 @@ window.addEventListener('DOMContentLoaded', event => {
     document.addEventListener('scroll', navbarShrink);
 
     // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            rootMargin: '0px 0px -40%',
+    const links = [...document.querySelectorAll('#mainNav .nav-link')];
+    const update = () => {
+        const y = window.scrollY + 120;
+        let cur = 0;
+        links.forEach((l, i) => {
+            if (document.querySelector(l.getAttribute('href')).offsetTop <= y) cur = i;
         });
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) cur = links.length - 1; // ADDED: last link at the bottom of the page
+        links.forEach((l, i) => l.classList.toggle('active', i === cur));
     };
+    update();
+    document.addEventListener('scroll', update);
 
     // Collapse responsive navbar when toggler is visible
     const navbarToggler = document.body.querySelector('.navbar-toggler');
