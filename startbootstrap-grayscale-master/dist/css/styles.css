@@ -11219,3 +11219,6 @@ body {
 #contact {
     scroll-margin-top: 4rem;
 }
+.page-fond {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url("../assets/img/bg-signup.jpg") center / cover no-repeat fixed;
+}
