@@ -11204,3 +11204,12 @@ body {
 .image-case {
   object-fit: cover;
 }
+.titre-cv {
+  color: #64a19d;
+  font-family: "Varela Round", sans-serif;
+}
+#cv,
+#projects,
+#contact {
+    scroll-margin-top: 4rem;
+}
